@@ -143,7 +143,7 @@ class PlayerViewModel @Inject constructor(
     }
 
     // Очищення ресурсів плеєра при знищенні ViewModel
-    override fun onCleared() {
+    public override fun onCleared() {
         playerManager.release()
     }
 
