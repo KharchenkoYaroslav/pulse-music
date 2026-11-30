@@ -20,22 +20,24 @@ fun rememberTimestampFormatter(pattern: String = "dd MMM, HH:mm"): (Long) -> Str
 }
 
 fun formatTime(seconds: Long): String {
-    val mins = seconds / 60
-    val secs = seconds % 60
+    val safeSeconds = seconds.coerceAtLeast(0L)
+    val mins = safeSeconds / 60
+    val secs = safeSeconds % 60
     return String.format(Locale.getDefault(), "%02d:%02d", mins, secs)
 }
 
 fun formatCount(count: Int): String {
+    val safeCount = count.coerceAtLeast(0)
     return when {
-        count >= 1_000_000 -> {
-            val formatted = String.format(Locale.US, "%.1f", count / 1_000_000.0)
+        safeCount >= 1_000_000 -> {
+            val formatted = String.format(Locale.US, "%.1f", safeCount / 1_000_000.0)
             "${formatted.removeSuffix(".0")}M"
         }
-        count >= 1_000 -> {
-            val formatted = String.format(Locale.US, "%.1f", count / 1_000.0)
+        safeCount >= 1_000 -> {
+            val formatted = String.format(Locale.US, "%.1f", safeCount / 1_000.0)
             "${formatted.removeSuffix(".0")}K"
         }
-        else -> count.toString()
+        else -> safeCount.toString()
     }
 }
 
